@@ -4,6 +4,16 @@ A minimal solution to 42 Exam Rank 06 (`mini_serv`): a chat server on 127.0.0.1 
 
 The goal is the simplest code that passes the subject. It reuses `extract_message` and `str_join` exactly as given in the exam's `main.c`, so most of what you have to remember is the main loop (about 80 lines).
 
+## What comes from the exam's `main.c`
+
+[`subject/main.c`](subject/main.c) is the starter file handed out in the exam. Our `mini_serv.c` builds on it:
+
+- `extract_message` and `str_join`: copied unchanged.
+- The socket / `bind` / `listen` setup: kept, with three changes. The port comes from `av[1]` instead of `8081`, every `printf` (a forbidden function) is replaced by `Fatal error`, and the backlog is raised from 10 to 128.
+- Everything after `listen` (the single `accept` in `main.c`) is replaced by the `select()` loop below.
+
+The version of `main.c` handed out can vary slightly between exam sessions, so read the one you are given before copying from it.
+
 ## How it works
 
 - `all_fds` holds the listening socket and every client. Each loop copies it into `read_fds` and `write_fds` and calls `select()`.
